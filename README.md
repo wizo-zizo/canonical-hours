@@ -29,6 +29,19 @@ cd canonical-hours
 
 It needs Python 3. The Cinnamon reading window also uses GTK 3 for Python (`python3-gi`), which Cinnamon already has. Add `--angelus` for a notification at 6, 12 and 18 o'clock. `./install.sh --uninstall` removes everything.
 
+## From the keyboard
+
+Press **Super+H** anywhere to bring the hours up over your windows, on the present one.
+
+| Key | |
+|---|---|
+| arrows, Tab, Home, End | move through the hours, the Mass and the languages |
+| Enter or Space | open the hour, or turn a language on or off |
+| 1 to 8, and 9 | open that hour at once, 9 being the Mass |
+| Escape | close |
+
+In the reading window, Space and the arrows scroll, Ctrl with + or - changes the size, and Escape closes. On KDE you can also click the widget and use the same keys there. To change the shortcut, right-click the widget and choose Configure; on KDE it is under Keyboard Shortcuts.
+
 ## In the terminal
 
 ```

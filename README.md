@@ -2,11 +2,14 @@
 
 The eight hours of the Church and the Mass of the day, on your desktop, in Latin, English and Portuguese. Click an hour to read it, in up to three languages side by side.
 
-![The widget and the reading window on Cinnamon](docs/widget.jpg)
+![The widget and the reading window on Cinnamon, light](docs/widget.jpg)
+
+![The same, dark](docs/widget-dark.jpg)
 
 - Works offline. The texts for every day from 30 December 2026 to 31 December 2028 are in one 5 MB file.
 - Light. It is a small widget over a Python script with no dependencies; each refresh takes about 40 ms and nothing stays running in between.
 - The current hour, the feast, its rank and its colour are always in view.
+- Light and dark. It follows your desktop, or stays as you set it.
 
 It follows the traditional Roman Office and Mass under the **1960 rubrics**, not the present-day Liturgy of the Hours. The current translations of that are under copyright, so they can't be bundled.
 
@@ -56,6 +59,8 @@ ${execi 60 horae line}
 `horae json now` gives everything the widget shows, for writing your own.
 
 ## Settings
+
+The widget turns light or dark with your desktop. To fix it, right-click it, choose Configure, and pick Light or Dark.
 
 `~/.config/scriptorium/horae.json` holds the default languages and the time each hour begins. The language links on the widget apply to that widget only.
 

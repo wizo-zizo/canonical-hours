@@ -14,7 +14,7 @@ have() { command -v "$1" >/dev/null 2>&1; }
 units="$conf/systemd/user"
 if (( remove )); then
   have systemctl && systemctl --user disable --now scriptorium-angelus.timer >/dev/null 2>&1 || true
-  rm -f "$units"/scriptorium-angelus.{timer,service} "$bin/horae" "$bin/horae-reader" "$data"/scriptorium/{horae.db,prayers.json,LICENSE-divinum-officium.txt} "$data"/icons/hicolor/scalable/apps/scriptorium-symbolic.svg
+  rm -f "$units"/scriptorium-angelus.{timer,service} "$bin/horae" "$bin/horae-reader" "$data"/scriptorium/{horae.db,prayers.json,LICENSE-divinum-officium.txt} "$data"/icons/hicolor/scalable/apps/scriptorium{,-symbolic}.svg
   rm -rf "$data/plasma/plasmoids/org.scriptorium.horae" "$data/cinnamon/desklets/horae@scriptorium" "$data/fonts/scriptorium"
   rmdir "$data/scriptorium" 2>/dev/null || true
   echo "Canonical Hours removed. Your settings in $conf/scriptorium were left alone."; exit 0

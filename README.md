@@ -24,6 +24,9 @@ cd canonical-hours
 ./install.sh
 ```
 
+To update later, run `scriptorium-update` (installed with it), or `git pull && ./install.sh`. The widgets now have the engraved borders of the full theme, [medieval-desktop](https://github.com/wizo-zizo/medieval-desktop).
+
+
 | Desktop | Format | Add it with |
 |---|---|---|
 | KDE Plasma 6 | plasmoid (QML) | right-click the desktop, Add Widgets, "Canonical Hours" or "Liturgical Calendar" |

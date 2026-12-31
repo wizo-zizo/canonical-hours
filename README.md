@@ -8,14 +8,14 @@ The eight hours of the Church and the Mass of the day, on your desktop, in Latin
 
 ![The calendar, with Easter Sunday chosen](docs/calendar.jpg)
 
-![The Vulgate with English beside it, and a verse passing over the desktop](docs/bible.jpg)
+![The Vulgate with English beside it, the table of books, and a verse passing over the desktop](docs/bible.jpg)
 
 - Works offline. The texts for every day from 30 December 2026 to 31 December 2028 are in one 5 MB file.
 - Light. It is a small widget over a Python script with no dependencies; each refresh takes about 40 ms and nothing stays running in between.
 - The current hour, the feast and its rank are always in view, with a ribbon in the liturgical colour. It changes by itself when an hour begins, so a feast turns up at its first Vespers. White is shown as gold.
 - A **calendar** as a second widget: click a date to see its feast, rank and colour.
 - The **Bible** as a third widget: the Clementine Vulgate with English (Douay-Rheims) or Portuguese (Figueiredo) beside it. Now and then a verse is written in small letters on a free part of the screen and fades again.
-- Light and dark. It follows your desktop, or stays as you set it.
+- Light and dark, in black and red, blue and gold or, for Lent, violet. It follows your desktop, or stays as you set it.
 
 It follows the traditional Roman Office and Mass under the **1960 rubrics**, not the present-day Liturgy of the Hours. The current translations of that are under copyright, so they can't be bundled.
 
@@ -53,7 +53,7 @@ Click a date and its feast and rank take the place of today's above the calendar
 
 ## The Bible
 
-Click the title to choose a book and a chapter; the arrows turn the leaf. The numbering is the Vulgate's, so "The Lord is my shepherd" is Psalm 22. It is all on your computer, in one 4 MB file.
+Press the name of the book, or the number of the chapter, to choose another from a table; the arrows turn the leaf. The numbering is the Vulgate's, so "The Lord is my shepherd" is Psalm 22. It is all on your computer, in one 4 MB file.
 
 **Passing verses:** the first comes about a minute after the widget is loaded, then one about every 20 minutes. It looks for a place clear of your widgets and windows, stays for some seconds, takes no clicks, and keeps away while something is full-screen. One in three is a remark on what is happening instead: the hour, the feast, a battery running low. Right-click the widget to see one now or to turn them off, and set how often they come in its settings.
 

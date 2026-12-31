@@ -1,0 +1,17 @@
+{
+  "clock": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Show the clock"
+  },
+  "theme": {
+    "type": "combobox",
+    "default": "auto",
+    "description": "Colours",
+    "options": {
+      "Follow the desktop": "auto",
+      "Light": "light",
+      "Dark": "dark"
+    }
+  }
+}

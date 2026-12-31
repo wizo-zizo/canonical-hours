@@ -1,0 +1,18 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Scriptorium"
+      }
+    ],
+    "Category": "Date and Time",
+    "Description": "Pick a date to see its feast, rank and colour",
+    "Icon": "view-calendar",
+    "Id": "org.scriptorium.calendar",
+    "License": "MIT",
+    "Name": "Liturgical Calendar",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

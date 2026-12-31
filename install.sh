@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Canonical Hours installer. Writes only inside your home folder; no root needed.
 #
-#   ./install.sh              the horae command, plus the widget for KDE Plasma 6 and/or Cinnamon
+#   ./install.sh              the horae command, plus the widgets for KDE Plasma 6 and/or Cinnamon
 #   ./install.sh --angelus    also a notification at 6, 12 and 18 o'clock
 #   ./install.sh --uninstall  remove everything
 set -euo pipefail
@@ -15,12 +15,13 @@ units="$conf/systemd/user"
 if (( remove )); then
   have systemctl && systemctl --user disable --now scriptorium-angelus.timer >/dev/null 2>&1 || true
   rm -f "$units"/scriptorium-angelus.{timer,service} "$bin/horae" "$bin/horae-reader" "$data"/scriptorium/{horae.db,prayers.json,LICENSE-divinum-officium.txt} "$data"/icons/hicolor/scalable/apps/scriptorium{,-symbolic}.svg
-  rm -rf "$data/plasma/plasmoids/org.scriptorium.horae" "$data/cinnamon/desklets/horae@scriptorium" "$data/fonts/scriptorium"
+  rm -rf "$data"/plasma/plasmoids/org.scriptorium.{horae,calendar} "$data"/cinnamon/desklets/{horae,calendar}@scriptorium "$data/fonts/scriptorium"
   rmdir "$data/scriptorium" 2>/dev/null || true
   echo "Canonical Hours removed. Your settings in $conf/scriptorium were left alone."; exit 0
 fi
 have python3 || { echo "python3 is needed." >&2; exit 1; }
 put() { rm -rf "$2"; mkdir -p "$(dirname "$2")"; cp -r "$1" "$2"; }
+old=0; [[ -d "$data/plasma/plasmoids/org.scriptorium.horae" || -d "$data/cinnamon/desklets/horae@scriptorium" ]] && old=1
 echo "Canonical Hours"
 mkdir -p "$bin" "$data/scriptorium" "$data/fonts/scriptorium" "$data/icons/hicolor/scalable/apps"
 install -m755 "$here"/bin/horae "$here"/bin/horae-reader "$bin/"
@@ -28,8 +29,8 @@ cp "$here"/data/* "$data/scriptorium/"; cp "$here"/icons/*.svg "$data/icons/hico
 cp "$here"/fonts/* "$data/fonts/scriptorium/"; have fc-cache && fc-cache "$data/fonts" >/dev/null 2>&1 || true
 say "the horae command, its texts and fonts installed"
 case ":$PATH:" in *":$bin:"*) ;; *) say "note: add $bin to your PATH to type 'horae' in a terminal";; esac
-if have plasmashell; then put "$here/plasma/org.scriptorium.horae" "$data/plasma/plasmoids/org.scriptorium.horae"; say "KDE Plasma: right-click the desktop > Add Widgets > Canonical Hours"; fi
-if have cinnamon; then put "$here/cinnamon/horae@scriptorium" "$data/cinnamon/desklets/horae@scriptorium"; say "Cinnamon: right-click the desktop > Add Desklets > Canonical Hours"; fi
+if have plasmashell; then for w in "$here"/plasma/*/; do put "${w%/}" "$data/plasma/plasmoids/$(basename "$w")"; done; say "KDE Plasma: right-click the desktop > Add Widgets > Canonical Hours, Liturgical Calendar"; fi
+if have cinnamon; then for w in "$here"/cinnamon/*/; do put "${w%/}" "$data/cinnamon/desklets/$(basename "$w")"; done; say "Cinnamon: right-click the desktop > Add Desklets > Canonical Hours, Liturgical Calendar"; fi
 have plasmashell || have cinnamon || say "No Plasma or Cinnamon found, so only the command was installed. See the README for Waybar and Conky."
 if (( angelus )); then
   mkdir -p "$units"
@@ -37,4 +38,10 @@ if (( angelus )); then
   printf '[Unit]\nDescription=The Angelus at six, noon and six\n\n[Timer]\nOnCalendar=*-*-* 06,12,18:00:00\nAccuracySec=10s\n\n[Install]\nWantedBy=timers.target\n' > "$units/scriptorium-angelus.timer"
   if have systemctl && systemctl --user daemon-reload 2>/dev/null; then systemctl --user enable --now scriptorium-angelus.timer >/dev/null 2>&1 || true; fi
   say "Angelus notifications on"
+fi
+# the desktop keeps running the widgets it loaded at login, so an update only shows after it restarts
+if (( old )); then
+  echo; echo "Updated. Your desktop keeps showing the old widgets until you log out and in."
+  if pgrep -x plasmashell >/dev/null 2>&1; then echo "To load the new ones now: systemctl --user restart plasma-plasmashell"; fi
+  if pgrep -x cinnamon >/dev/null 2>&1; then echo "To load the new ones now, press Ctrl+Alt+Esc. Your windows stay open."; fi
 fi

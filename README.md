@@ -6,9 +6,12 @@ The eight hours of the Church and the Mass of the day, on your desktop, in Latin
 
 ![The same, dark](docs/widget-dark.jpg)
 
+![The calendar, with Easter Sunday chosen](docs/calendar.jpg)
+
 - Works offline. The texts for every day from 30 December 2026 to 31 December 2028 are in one 5 MB file.
 - Light. It is a small widget over a Python script with no dependencies; each refresh takes about 40 ms and nothing stays running in between.
-- The current hour, the feast, its rank and its colour are always in view.
+- The current hour, the feast and its rank are always in view, with a ribbon in the liturgical colour. It changes by itself when an hour begins, so a feast turns up at its first Vespers. White is shown as gold.
+- A **calendar** as a second widget: click a date to see its feast, rank and colour.
 - Light and dark. It follows your desktop, or stays as you set it.
 
 It follows the traditional Roman Office and Mass under the **1960 rubrics**, not the present-day Liturgy of the Hours. The current translations of that are under copyright, so they can't be bundled.
@@ -23,11 +26,24 @@ cd canonical-hours
 
 | Desktop | Format | Add it with |
 |---|---|---|
-| KDE Plasma 6 | plasmoid (QML) | right-click the desktop, Add Widgets, "Canonical Hours" |
-| Cinnamon | desklet (JavaScript) | right-click the desktop, Add Desklets, "Canonical Hours" |
+| KDE Plasma 6 | plasmoid (QML) | right-click the desktop, Add Widgets, "Canonical Hours" or "Liturgical Calendar" |
+| Cinnamon | desklet (JavaScript) | right-click the desktop, Add Desklets, "Canonical Hours" or "Liturgical Calendar" |
 | Anything else | the `horae` command | see below |
 
 It needs Python 3. The Cinnamon reading window also uses GTK 3 for Python (`python3-gi`), which Cinnamon already has. Add `--angelus` for a notification at 6, 12 and 18 o'clock. `./install.sh --uninstall` removes everything.
+
+## Updating
+
+```sh
+git pull
+./install.sh
+```
+
+Then log out and in, or restart the desktop: `systemctl --user restart plasma-plasmashell` on KDE, Ctrl+Alt+Esc on Cinnamon. Until then it keeps showing the old widgets, without their new settings.
+
+## The calendar
+
+Click a date and its feast and rank take the place of today's above the calendar. The line under each date has the liturgical colour. The arrows turn the months, and a click on the name of the month comes back to today. It can show a clock as well: right-click it and choose Configure.
 
 ## From the keyboard
 
@@ -49,6 +65,7 @@ horae                  what the Church is praying now
 horae read vespers     read an hour; names work in all three languages
 horae mass             readings and propers of the day
 horae week             the week's feasts, ranks and colours
+horae colour           the liturgical colour now
 horae verse            one psalm verse (Vulgate numbering)
 horae rosary           the rosary, one key per bead
 horae angelus          the Angelus, or the Regina Caeli in Eastertide
@@ -87,9 +104,9 @@ The widget turns light or dark with your desktop. To fix it, right-click it, cho
 
 ## Good to know
 
-- On Good Friday, a few Portuguese passages appear in English because no Portuguese text exists in the source.
+- About 2% of the Portuguese lines appear in English, because the source has no Portuguese for them. Most are in Matins and the Mass, and they are more frequent in Holy Week.
 - Tested on Plasma 6.6 and Cinnamon 6.0.
-- This widget is also part of [medieval-desktop](https://github.com/williamdasilvazoia8-blip/medieval-desktop), a full theme in the same style. They share files, so install one or the other.
+- This widget is also part of [medieval-desktop](https://github.com/williamdasilvazoia8-blip/medieval-desktop), a full theme in the same style. It has the calendar too, with the clock. The two share files, so uninstalling one takes parts of the other with it; run the other's `./install.sh` again if that happens.
 
 ## Credits
 

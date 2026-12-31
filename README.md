@@ -58,6 +58,15 @@ Press **Super+H** anywhere to bring the hours up over your windows, on the prese
 
 In the reading window, Space and the arrows scroll, Ctrl with + or - changes the size, and Escape closes. On KDE you can also click the widget and use the same keys there. To change the shortcut, right-click the widget and choose Configure; on KDE it is under Keyboard Shortcuts.
 
+## Size and transparency
+
+Every widget can be made larger, smaller, tall or wide. The lettering grows and shrinks with it, and the layout follows the shape: wide hours turn into three columns, and the calendar moves beside the clock if you show one.
+
+- **KDE:** hold the left button on the widget for a second and drag one of its handles.
+- **Cinnamon:** point at the widget and drag its bottom right corner. "Normal size" in its right-click menu undoes it.
+
+**Transparent**, in the right-click menu, lets the wallpaper show through the paper. How much paper is left is set under Configure, down to none. If the lettering is hard to read over your wallpaper, pick Light or Dark there too.
+
 ## In the terminal
 
 ```

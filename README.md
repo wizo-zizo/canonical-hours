@@ -8,10 +8,13 @@ The eight hours of the Church and the Mass of the day, on your desktop, in Latin
 
 ![The calendar, with Easter Sunday chosen](docs/calendar.jpg)
 
+![The Vulgate with English beside it, and a verse passing over the desktop](docs/bible.jpg)
+
 - Works offline. The texts for every day from 30 December 2026 to 31 December 2028 are in one 5 MB file.
 - Light. It is a small widget over a Python script with no dependencies; each refresh takes about 40 ms and nothing stays running in between.
 - The current hour, the feast and its rank are always in view, with a ribbon in the liturgical colour. It changes by itself when an hour begins, so a feast turns up at its first Vespers. White is shown as gold.
 - A **calendar** as a second widget: click a date to see its feast, rank and colour.
+- The **Bible** as a third widget: the Clementine Vulgate with English (Douay-Rheims) or Portuguese (Figueiredo) beside it. Now and then a verse is written in small letters on a free part of the screen and fades again.
 - Light and dark. It follows your desktop, or stays as you set it.
 
 It follows the traditional Roman Office and Mass under the **1960 rubrics**, not the present-day Liturgy of the Hours. The current translations of that are under copyright, so they can't be bundled.
@@ -29,9 +32,9 @@ To update later, run `scriptorium-update` (installed with it), or `git pull && .
 
 | Desktop | Format | Add it with |
 |---|---|---|
-| KDE Plasma 6 | plasmoid (QML) | right-click the desktop, Add Widgets, "Canonical Hours" or "Liturgical Calendar" |
-| Cinnamon | desklet (JavaScript) | right-click the desktop, Add Desklets, "Canonical Hours" or "Liturgical Calendar" |
-| Anything else | the `horae` command | see below |
+| KDE Plasma 6 | plasmoid (QML) | right-click the desktop, Add Widgets, "Canonical Hours", "Liturgical Calendar" or "Bible" |
+| Cinnamon | desklet (JavaScript) | right-click the desktop, Add Desklets, "Canonical Hours", "Liturgical Calendar" or "Bible" |
+| Anything else | the `horae` and `biblia` commands | see below |
 
 It needs Python 3. The Cinnamon reading window also uses GTK 3 for Python (`python3-gi`), which Cinnamon already has. Add `--angelus` for a notification at 6, 12 and 18 o'clock. `./install.sh --uninstall` removes everything.
 
@@ -47,6 +50,14 @@ Then log out and in, or restart the desktop: `systemctl --user restart plasma-pl
 ## The calendar
 
 Click a date and its feast and rank take the place of today's above the calendar. The line under each date has the liturgical colour. The arrows turn the months, and a click on the name of the month comes back to today. It can show a clock as well: right-click it and choose Configure.
+
+## The Bible
+
+Click the title to choose a book and a chapter; the arrows turn the leaf. The numbering is the Vulgate's, so "The Lord is my shepherd" is Psalm 22. It is all on your computer, in one 4 MB file.
+
+**Passing verses:** the first comes about a minute after the widget is loaded, then one about every 20 minutes. It looks for a place clear of your widgets and windows, stays for some seconds, takes no clicks, and keeps away while something is full-screen. One in three is a remark on what is happening instead: the hour, the feast, a battery running low. Right-click the widget to see one now or to turn them off, and set how often they come in its settings.
+
+In a terminal: `biblia Jo 3:16`, `biblia Ps 22`, `biblia search lumen lucet`, `biblia -l pt Gn 1`.
 
 ## From the keyboard
 
@@ -122,4 +133,4 @@ The widget turns light or dark with your desktop. To fix it, right-click it, cho
 
 ## Credits
 
-The texts come from [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium), begun by Laszlo Kiss and kept up by its volunteers (MIT licence, in `data/`). The blackletter is made from Missaali by Tommi Syrjänen and the text face from EB Garamond by Georg Duffner (SIL Open Font License, in `fonts/OFL.txt`). The code is under the MIT licence.
+The texts come from [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium), begun by Laszlo Kiss and kept up by its volunteers (MIT licence, in `data/`). The Vulgate and the Douay-Rheims come from [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) (public domain). The Portuguese is the Bíblia Figueiredo, edição Toma e Lê ([tomaele.com.br](https://tomaele.com.br)), CC BY 4.0, packed without changes to the text; about 4% of its verses are still being checked against the printed page by its editors. The engraved borders and capitals are Frederic Goudy's, digitised by Dieter Steffmann, from the CTAN package [initials](https://ctan.org/pkg/initials) (LPPL 1.3). The blackletter is made from Missaali by Tommi Syrjänen and the text face from EB Garamond by Georg Duffner (SIL Open Font License, in `fonts/OFL.txt`). The code is under the MIT licence.

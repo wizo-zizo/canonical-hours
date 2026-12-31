@@ -14,8 +14,8 @@ have() { command -v "$1" >/dev/null 2>&1; }
 units="$conf/systemd/user"
 if (( remove )); then
   have systemctl && systemctl --user disable --now scriptorium-angelus.timer >/dev/null 2>&1 || true
-  rm -f "$units"/scriptorium-angelus.{timer,service} "$bin/horae" "$bin/horae-reader" "$data"/scriptorium/{horae.db,prayers.json,LICENSE-divinum-officium.txt} "$data"/icons/hicolor/scalable/apps/scriptorium{,-symbolic}.svg
-  rm -rf "$data"/plasma/plasmoids/org.scriptorium.{horae,calendar} "$data"/cinnamon/desklets/{horae,calendar}@scriptorium "$data/fonts/scriptorium"
+  rm -f "$units"/scriptorium-angelus.{timer,service} "$bin/horae" "$bin/horae-reader" "$bin/biblia" "$bin/titivillus" "$data"/scriptorium/{horae.db,prayers.json,LICENSE-divinum-officium.txt,biblia.db,biblia-books.json,versiculi.txt,quips.json} "$data"/icons/hicolor/scalable/apps/scriptorium{,-symbolic}.svg
+  rm -rf "$data"/plasma/plasmoids/org.scriptorium.{horae,calendar,biblia} "$data"/cinnamon/desklets/{horae,calendar,biblia}@scriptorium "$data/fonts/scriptorium"
   [[ -x "$bin/scriptorium" ]] || rm -rf "$data/scriptorium/plates" "$bin/scriptorium-update"
   rmdir "$data/scriptorium" 2>/dev/null || true
   echo "Canonical Hours removed. Your settings in $conf/scriptorium were left alone."; exit 0
@@ -25,14 +25,14 @@ put() { rm -rf "$2"; mkdir -p "$(dirname "$2")"; cp -r "$1" "$2"; }
 old=0; [[ -d "$data/plasma/plasmoids/org.scriptorium.horae" || -d "$data/cinnamon/desklets/horae@scriptorium" ]] && old=1
 echo "Canonical Hours"
 mkdir -p "$bin" "$data/scriptorium" "$data/fonts/scriptorium" "$data/icons/hicolor/scalable/apps"
-install -m755 "$here"/bin/horae "$here"/bin/horae-reader "$bin/"; put "$here/plates" "$data/scriptorium/plates"      # the engraved borders of the widgets
+install -m755 "$here"/bin/{horae,horae-reader,biblia,titivillus} "$bin/"; put "$here/plates" "$data/scriptorium/plates"      # the engraved borders of the widgets
 [[ -x "$bin/scriptorium" ]] || install -m755 "$here/update.sh" "$bin/scriptorium-update"      # with the whole theme installed, its own updater stays
 cp "$here"/data/* "$data/scriptorium/"; cp "$here"/icons/*.svg "$data/icons/hicolor/scalable/apps/"
 cp "$here"/fonts/* "$data/fonts/scriptorium/"; have fc-cache && fc-cache "$data/fonts" >/dev/null 2>&1 || true
-say "the horae command, its texts and fonts installed"
+say "the horae and biblia commands, their texts and fonts installed"
 case ":$PATH:" in *":$bin:"*) ;; *) say "note: add $bin to your PATH to type 'horae' in a terminal";; esac
-if have plasmashell; then for w in "$here"/plasma/*/; do put "${w%/}" "$data/plasma/plasmoids/$(basename "$w")"; ln -sfn "$data/scriptorium/plates" "$data/plasma/plasmoids/$(basename "$w")/contents/ui/plates"; done; say "KDE Plasma: right-click the desktop > Add Widgets > Canonical Hours, Liturgical Calendar"; fi
-if have cinnamon; then for w in "$here"/cinnamon/*/; do put "${w%/}" "$data/cinnamon/desklets/$(basename "$w")"; done; say "Cinnamon: right-click the desktop > Add Desklets > Canonical Hours, Liturgical Calendar"; fi
+if have plasmashell; then for w in "$here"/plasma/*/; do put "${w%/}" "$data/plasma/plasmoids/$(basename "$w")"; ln -sfn "$data/scriptorium/plates" "$data/plasma/plasmoids/$(basename "$w")/contents/ui/plates"; done; say "KDE Plasma: right-click the desktop > Add Widgets > Canonical Hours, Liturgical Calendar, Bible"; fi
+if have cinnamon; then for w in "$here"/cinnamon/*/; do put "${w%/}" "$data/cinnamon/desklets/$(basename "$w")"; done; say "Cinnamon: right-click the desktop > Add Desklets > Canonical Hours, Liturgical Calendar, Bible"; fi
 have plasmashell || have cinnamon || say "No Plasma or Cinnamon found, so only the command was installed. See the README for Waybar and Conky."
 if (( angelus )); then
   mkdir -p "$units"

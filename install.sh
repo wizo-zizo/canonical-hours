@@ -27,8 +27,8 @@ echo "Canonical Hours"
 mkdir -p "$bin" "$data/scriptorium" "$data/fonts/scriptorium" "$data/icons/hicolor/scalable/apps"
 install -m755 "$here"/bin/{horae,horae-reader,biblia,titivillus} "$bin/"; put "$here/plates" "$data/scriptorium/plates"      # the engraved borders of the widgets
 [[ -x "$bin/scriptorium" ]] || install -m755 "$here/update.sh" "$bin/scriptorium-update"      # with the whole theme installed, its own updater stays
-cp "$here"/data/* "$data/scriptorium/"; cp "$here"/icons/*.svg "$data/icons/hicolor/scalable/apps/"
-cp "$here"/fonts/* "$data/fonts/scriptorium/"; have fc-cache && fc-cache "$data/fonts" >/dev/null 2>&1 || true
+cp --remove-destination "$here"/data/* "$data/scriptorium/"; cp "$here"/icons/*.svg "$data/icons/hicolor/scalable/apps/"
+cp --remove-destination "$here"/fonts/* "$data/fonts/scriptorium/"; have fc-cache && fc-cache "$data/fonts" >/dev/null 2>&1 || true
 say "the horae and biblia commands, their texts and fonts installed"
 case ":$PATH:" in *":$bin:"*) ;; *) say "note: add $bin to your PATH to type 'horae' in a terminal";; esac
 if have plasmashell; then for w in "$here"/plasma/*/; do put "${w%/}" "$data/plasma/plasmoids/$(basename "$w")"; ln -sfn "$data/scriptorium/plates" "$data/plasma/plasmoids/$(basename "$w")/contents/ui/plates"; done; say "KDE Plasma: right-click the desktop > Add Widgets > Canonical Hours, Liturgical Calendar, Bible"; fi

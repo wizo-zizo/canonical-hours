@@ -15,7 +15,7 @@ The eight hours of the Church and the Mass of the day, on your desktop, in Latin
 - The current hour, the feast and its rank are always in view, with a ribbon in the liturgical colour. It changes by itself when an hour begins, so a feast turns up at its first Vespers. White is shown as gold.
 - A **calendar** as a second widget: click a date to see its feast, rank and colour.
 - The **Bible** as a third widget: the Clementine Vulgate with English (Douay-Rheims) or Portuguese (Figueiredo) beside it. Now and then a verse is written in small letters on a free part of the screen and fades again.
-- Light and dark, in black and red, blue and gold or, for Lent, violet. It follows your desktop, or stays as you set it.
+- Light and dark, in black and red, blue and gold, violet for Lent, or black and silver. It follows your desktop, or stays as you set it.
 
 It follows the traditional Roman Office and Mass under the **1960 rubrics**, not the present-day Liturgy of the Hours. The current translations of that are under copyright, so they can't be bundled.
 
